@@ -1,43 +1,62 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Isrraj.com</title>
+<meta name="theme-color" content="#101322">
+<title>Isrraj.com — Comunidad</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: #101322;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-}
-main {
-  padding: 35px;
-  max-width: 600px;
-}
-h1 { color: #9b8cff; font-size: 48px; }
-a {
-  display: inline-block;
-  padding: 14px 22px;
-  background: #8272f5;
-  color: white;
-  border-radius: 12px;
-  text-decoration: none;
-}
+:root{--bg:#0d1020;--panel:#171b30;--panel2:#202640;--line:#303957;--txt:#f5f6ff;--muted:#aab2cc;--a:#8b7cff;--b:#24d6bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 10% 0%,#25204c 0,transparent 35%),var(--bg);color:var(--txt);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 22px}.brand{font-weight:900;font-size:24px}.brand span{color:var(--b)}nav{display:flex;gap:8px;flex-wrap:wrap}nav a,.btn{display:inline-block;text-decoration:none;padding:10px 14px;border-radius:12px;background:#222943;color:#fff;font-weight:700}
+.hero{text-align:center;padding:58px 18px 46px}.hero h1{font-size:clamp(38px,8vw,66px);margin:0 0 12px;color:#9b8cff}.hero h2{font-size:clamp(23px,5vw,34px);margin:0 auto 12px;max-width:650px}.hero p{color:var(--muted);font-size:18px}.hero .btn{background:var(--a);margin-top:12px}
+section{margin:24px 0 34px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.section-head h2{margin:0;font-size:26px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:rgba(23,27,48,.96);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}.card img{width:100%;height:170px;object-fit:cover;background:#10172a}.card-body{padding:15px}.card h3{margin:0 0 8px;font-size:19px}.card p{color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}.card .btn{background:var(--a);margin-top:8px}.empty,.loading{padding:22px;text-align:center;color:var(--muted);background:rgba(23,27,48,.7);border:1px dashed var(--line);border-radius:15px;grid-column:1/-1}.date{font-size:12px;color:var(--muted)}.notice{padding:12px 14px;border:1px solid var(--line);background:#171b30;border-radius:12px;color:var(--muted);margin:12px 0}.footer{text-align:center;color:var(--muted);padding:30px 0 15px;font-size:13px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start;flex-direction:column}.wrap{padding:13px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.card img{height:190px}.hero{padding-top:38px}}
 </style>
 </head>
 <body>
+<div class="wrap">
+<header class="top"><div class="brand">🌐 Isrraj<span>.com</span></div><nav><a href="#juegos">🎮 Juegos</a><a href="#videos">▶️ Videos</a><a href="#noticias">📰 Noticias</a><a href="#recompensas">🎁 Recompensas</a><a href="./admin.html">Administración</a></nav></header>
 <main>
-  <h1>🌐 Isrraj.com</h1>
-  <h2>Bienvenido a nuestra comunidad</h2>
-  <p>Juegos, videos, noticias y mucho más.</p>
-  <p>Estamos preparando nuestra plataforma.</p>
-  <a href="./admin.html">Administración</a>
-</main>
-</body>
-</html>
+<div class="hero"><h1>🌐 Isrraj.com</h1><h2>Bienvenido a nuestra comunidad</h2><p>Juegos, videos, noticias y mucho más.</p><a class="btn" href="#noticias">Explorar la comunidad</a></div>
+<div id="status" class="notice">Conectando con la comunidad…</div>
+<section id="juegos"><div class="section-head"><h2>🎮 Juegos</h2></div><div id="games" class="grid"><div class="loading">Cargando juegos…</div></div></section>
+<section id="videos"><div class="section-head"><h2>▶️ Videos</h2></div><div id="videos-list" class="grid"><div class="loading">Cargando videos…</div></div></section>
+<section id="noticias"><div class="section-head"><h2>📰 Noticias</h2></div><div id="news" class="grid"><div class="loading">Cargando noticias…</div></div></section>
+<section id="recompensas"><div class="section-head"><h2>🎁 Recompensas</h2></div><div id="rewards" class="grid"><div class="loading">Cargando recompensas…</div></div></section>
+</main><footer class="footer">Isrraj.com · Una comunidad para compartir y disfrutar 🌐</footer>
+</div>
+<script>
+(() => {
+ const URL="https://iakssukbzelvaidoplyd.supabase.co";
+ const KEY="sb_publishable_55jp8NepnFmyF4hOPI3dRQ_Ihgad2M7";
+ const db=window.supabase.createClient(URL,KEY);
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const date=s=>s?new Date(s).toLocaleDateString("es-VE",{day:"numeric",month:"long",year:"numeric"}):"";
+ function empty(id,msg){$(id).innerHTML=`<div class="empty">${msg}</div>`}
+ async function load(table,fields,order="created_at"){
+  const q=db.from(table).select(fields).eq("status","published").order(order,{ascending:false});
+  const {data,error}=await q;if(error)throw error;return data||[];
+ }
+ async function start(){
+  try{
+   const [games,videos,news,rewards]=await Promise.all([
+    load("games","id,title,description,cover_url,game_url,category"),
+    load("videos","id,title,description,video_url,thumbnail_url"),
+    load("news_articles","id,title,slug,summary,body,cover_url,published_at"),
+    db.from("rewards").select("id,title,description,image_url,points_cost").eq("active",true).order("created_at",{ascending:false}).then(({data,error})=>{if(error)throw error;return data||[]})
+   ]);
+   $("status").textContent="¡Conectado! El contenido publicado desde administración aparece aquí automáticamente.";
+   $("games").innerHTML=games.length?games.map(x=>`<article class="card">${x.cover_url?`<img src="${esc(x.cover_url)}" alt="">`:``}<div class="card-body"><h3>${esc(x.title)}</h3><p>${esc(x.description||x.category||"")}</p>${x.game_url?`<a class="btn" href="${esc(x.game_url)}" target="_blank" rel="noopener">Jugar ahora</a>`:""}</div></article>`).join(""):empty("games","Todavía no hay juegos publicados.");
+   $("videos-list").innerHTML=videos.length?videos.map(x=>`<article class="card">${x.thumbnail_url?`<img src="${esc(x.thumbnail_url)}" alt="">`:``}<div class="card-body"><h3>${esc(x.title)}</h3><p>${esc(x.description||"")}</p><a class="btn" href="${esc(x.video_url)}" target="_blank" rel="noopener">Ver video</a></div></article>`).join(""):empty("videos-list","Todavía no hay videos publicados.");
+   $("news").innerHTML=news.length?news.map(x=>`<article class="card">${x.cover_url?`<img src="${esc(x.cover_url)}" alt="">`:``}<div class="card-body"><div class="date">${date(x.published_at)}</div><h3>${esc(x.title)}</h3><p>${esc(x.summary||x.body||"")}</p>${x.body&&x.summary?`<details><summary>Leer noticia</summary><p>${esc(x.body)}</p></details>`:""}</div></article>`).join(""):empty("news","Todavía no hay noticias publicadas.");
+   $("rewards").innerHTML=rewards.length?rewards.map(x=>`<article class="card">${x.image_url?`<img src="${esc(x.image_url)}" alt="">`:``}<div class="card-body"><h3>${esc(x.title)}</h3><p>${esc(x.description||"")}</p><strong>⭐ ${Number(x.points_cost)||0} puntos</strong></div></article>`).join(""):empty("rewards","Todavía no hay recompensas disponibles.");
+  }catch(e){$("status").textContent="No se pudo cargar el contenido: "+(e.message||e);["games","videos-list","news","rewards"].forEach(id=>empty(id,"No se pudo cargar esta sección. Intenta recargar la página."));}
+ }
+ start();
+})();
+</script>
+</body></html>
