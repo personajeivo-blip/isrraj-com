@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101322">
+<title>Isrraj.com — Administración</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#0d1020;--panel:#171b30;--panel2:#202640;--line:#303957;--txt:#f5f6ff;--muted:#aab2cc;--a:#8b7cff;--b:#24d6bd;--red:#ff667d;--yellow:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#25204c 0,transparent 34%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--a);color:white;font-weight:700}button.secondary{background:#303957}button.danger{background:#9e334b}button.good{background:#087f72}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}.wrap{max-width:1200px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{font-size:22px;font-weight:900}.brand span{color:var(--b)}.muted{color:var(--muted)}.panel{background:rgba(23,27,48,.95);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 35px #0002}.login{max-width:430px;margin:9vh auto}.login h1{margin-top:0}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{color:var(--muted);font-size:13px}.field input,.field textarea,.field select{width:100%;background:#0e1325;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--a)}.msg{margin-top:12px;color:var(--yellow);min-height:20px}.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;margin-bottom:12px}.nav button{white-space:nowrap;background:#222943;color:#cbd2e9}.nav button.active{background:var(--a);color:#fff}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.stat{background:linear-gradient(135deg,#242b49,#191e34);border:1px solid var(--line);padding:16px;border-radius:15px}.stat strong{display:block;font-size:28px;margin-top:4px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.sectionhead h2{margin:0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{background:#11172a;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}.item h3{margin:0 0 7px;font-size:17px;overflow-wrap:anywhere}.item p{color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin:8px 0}.tag{display:inline-block;border-radius:30px;padding:4px 9px;font-size:11px;background:#343d5e;color:#e6e9ff}.tag.pending{background:#6b5122}.tag.published,.tag.active{background:#075e57}.tag.hidden,.tag.archived{background:#633044}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input{flex:1;min-width:160px;background:#0e1325;color:white;border:1px solid var(--line);border-radius:11px;padding:11px}.modal{position:fixed;inset:0;background:#050713d9;display:flex;align-items:center;justify-content:center;padding:14px;z-index:5}.modalbox{width:min(620px,100%);max-height:90vh;overflow:auto;background:#171b30;border:1px solid var(--line);border-radius:18px;padding:18px}.modalbox h2{margin-top:0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#202943;border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:10;max-width:90%;box-shadow:0 8px 30px #0008}.small{font-size:12px}.footer{margin:24px 0;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:720px){.wrap{padding:12px}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.top{align-items:flex-start}.brand{font-size:19px}.sectionhead{align-items:flex-start;flex-direction:column}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">🌐 Isrraj<span>.com</span> <span style="color:#aab2cc;font-size:13px;font-weight:600">/ ADMIN</span></div>
+    <div id="topUser" class="muted small"></div>
+  </header>
+
+  <section id="loginView" class="panel login">
+    <h1>🔐 Panel de administración</h1>
+    <p class="muted">Inicia sesión con la cuenta administradora de Isrraj.com.</p>
+    <form id="loginForm">
+      <div class="field"><label>Correo electrónico</label><input id="email" type="email" autocomplete="username" required placeholder="tu correo"></div>
+      <div class="field"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" required placeholder="Tu contraseña"></div>
+      <button id="loginBtn" type="submit" style="width:100%">Entrar al panel</button>
+    </form>
+    <div id="loginMsg" class="msg"></div>
+    <p class="muted small">Este panel verifica tu sesión y tu rol directamente en Supabase. Nunca compartas tu contraseña.</p>
+  </section>
+
+  <main id="adminView" class="hidden">
+    <div class="nav" id="nav"></div>
+    <section id="content"></section>
+  </main>
+  <div class="footer">Isrraj.com · Panel privado · Conexión segura mediante Supabase Auth + RLS</div>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modalbox">
+    <div class="sectionhead"><h2 id="modalTitle">Editar</h2><button class="secondary" type="button" onclick="closeModal()">Cerrar</button></div>
+    <form id="editForm"></form>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(() => {
+const SUPABASE_URL = "https://iakssukbzelvaidoplyd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_55jp8NepnFmyF4hOPI3dRQ_Ihgad2M7";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser = null, currentProfile = null, activeTab = "dashboard", cache = {}, editHandler = null;
+
+const configs = {
+ games:{title:"Juegos",table:"games",fields:[
+  ["title","Nombre","text",true],["slug","Identificador (slug)","text",true],["description","Descripción","textarea"],["category","Categoría","text"],["cover_url","URL de portada","url"],["game_url","URL del juego","url"],["status","Estado","select",true,["draft","published","archived"]]]},
+ videos:{title:"Videos",table:"videos",fields:[
+  ["title","Título","text",true],["description","Descripción","textarea"],["video_url","URL del video","url",true],["thumbnail_url","URL de miniatura","url"],["status","Estado","select",true,["draft","published","archived"]]]},
+ news:{title:"Noticias",table:"news_articles",fields:[
+  ["title","Título","text",true],["slug","Identificador (slug)","text",true],["summary","Resumen","textarea"],["body","Contenido","textarea"],["cover_url","URL de portada","url"],["status","Estado","select",true,["draft","published","archived"]]]},
+ rewards:{title:"Recompensas",table:"rewards",fields:[
+  ["title","Nombre","text",true],["description","Descripción","textarea"],["image_url","URL de imagen","url"],["points_cost","Puntos necesarios","number",true],["active","Disponible","select",true,["true","false"]],["stock","Existencias (vacío = ilimitadas)","number"]]}
+};
+const tabs=[["dashboard","📊 Resumen"],["games","🎮 Juegos"],["posts","📝 Publicaciones"],["videos","▶️ Videos"],["news","📰 Noticias"],["rewards","🎁 Recompensas"],["claims","📦 Solicitudes"],["users","👥 Usuarios"],["points","⭐ Puntos"],["settings","⚙️ Ajustes"]];
+
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toast(s){$("toast").textContent=s;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200);}
+function niceDate(s){return s?new Date(s).toLocaleString("es-VE"):"—";}
+function tag(s){return `<span class="tag ${esc(s)}">${esc(s||"—")}</span>`;}
+function showLogin(msg=""){$("loginView").classList.remove("hidden");$("adminView").classList.add("hidden");$("topUser").textContent="";$("loginMsg").textContent=msg;}
+function showAdmin(){$("loginView").classList.add("hidden");$("adminView").classList.remove("hidden");$("topUser").textContent=currentProfile?.display_name||currentProfile?.username||currentUser.email||"Administrador";renderNav();loadTab("dashboard");}
+async function checkAdmin(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){currentUser=null;showLogin();return false;}
+ currentUser=session.user;
+ const {data,error}=await db.from("profiles").select("id,username,display_name,role").eq("id",currentUser.id).single();
+ if(error||!data||data.role!=="admin"){await db.auth.signOut();currentUser=null;showLogin("Esta cuenta no tiene permisos de administrador.");return false;}
+ currentProfile=data;showAdmin();return true;
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("loginBtn").disabled=true;$("loginMsg").textContent="Comprobando cuenta…";
+ const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ $("loginBtn").disabled=false;
+ if(error){$("loginMsg").textContent="No se pudo iniciar sesión: "+error.message;return;}
+ await checkAdmin();
+});
+db.auth.onAuthStateChange((_event,session)=>{if(!session){currentUser=null;showLogin();}});
+function renderNav(){
+ $("nav").innerHTML=tabs.map(([id,label])=>`<button class="${activeTab===id?"active":""}" data-tab="${id}">${label}</button>`).join("")+`<button class="secondary" id="logoutBtn">↪ Salir</button>`;
+ $("nav").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>loadTab(b.dataset.tab));
+ $("logoutBtn").onclick=async()=>{await db.auth.signOut();showLogin("Sesión cerrada.");};
+}
+async function rows(table,order="created_at",ascending=false){
+ let q=db.from(table).select("*");
+ if(order)q=q.order(order,{ascending});
+ const {data,error}=await q;
+ if(error)throw error;return data||[];
+}
+async function count(table){const {count,error}=await db.from(table).select("*",{count:"exact",head:true});if(error)throw error;return count||0;}
+async function loadTab(tab){
+ activeTab=tab;renderNav();$("content").innerHTML=`<div class="panel">Cargando…</div>`;
+ try{
+  if(tab==="dashboard")return await dashboard();
+  if(configs[tab])return await renderCrud(tab);
+  if(tab==="posts")return await renderPosts();
+  if(tab==="claims")return await renderClaims();
+  if(tab==="users")return await renderUsers();
+  if(tab==="points")return await renderPoints();
+  if(tab==="settings")return await renderSettings();
+ }catch(e){$("content").innerHTML=`<div class="panel"><h2>No se pudo cargar esta sección</h2><p class="muted">${esc(e.message||e)}</p><button onclick="loadTab('${tab}')">Reintentar</button></div>`;}
+}
+async function dashboard(){
+ const labels=[["profiles","Usuarios"],["games","Juegos"],["posts","Publicaciones"],["videos","Videos"],["news_articles","Noticias"],["rewards","Recompensas"],["game_sessions","Partidas"]];
+ const nums=await Promise.all(labels.map(x=>count(x[0])));
+ const pending=await db.from("posts").select("id",{count:"exact",head:true}).eq("status","pending");
+ const claims=await db.from("reward_claims").select("id",{count:"exact",head:true}).eq("status","requested");
+ $("content").innerHTML=`<div class="panel"><div class="sectionhead"><div><h2>¡Bienvenido al centro de control!</h2><p class="muted">Administra el contenido y la comunidad de Isrraj.com.</p></div><span class="tag published">Administrador verificado</span></div><div class="stats">${labels.map((x,i)=>`<div class="stat"><span class="muted">${x[1]}</span><strong>${nums[i]}</strong></div>`).join("")}</div><div class="cards"><div class="item"><h3>📝 Publicaciones pendientes</h3><strong style="font-size:26px">${pending.count||0}</strong><p>Contenido esperando moderación.</p><button onclick="loadTab('posts')">Revisar publicaciones</button></div><div class="item"><h3>🎁 Solicitudes de premios</h3><strong style="font-size:26px">${claims.count||0}</strong><p>Solicitudes que requieren revisión.</p><button onclick="loadTab('claims')">Ver solicitudes</button></div></div></div>`;
+}
+function sectionHead(title,desc,buttonText,action){return `<div class="sectionhead"><div><h2>${title}</h2><div class="muted small">${desc||""}</div></div>${buttonText?`<button onclick="${action}">${buttonText}</button>`:""}</div>`;}
+async function renderCrud(key){
+ const c=configs[key],data=await rows(c.table);cache[key]=data;
+ $("content").innerHTML=`<div class="panel">${sectionHead(c.title,"Crea, edita y organiza este contenido.","＋ Crear nuevo",`openEditor('${key}')`)}<div class="toolbar"><input id="filter" placeholder="Buscar…"></div><div class="cards" id="list"></div></div>`;
+ const draw=()=>{const term=$("filter").value.toLowerCase();const filtered=data.filter(r=>JSON.stringify(r).toLowerCase().includes(term));$("list").innerHTML=filtered.length?filtered.map(r=>`<article class="item"><h3>${esc(r.title)}</h3><p>${esc(r.description||r.summary||r.slug||"")}</p><div class="meta">${tag(r.status|| (r.active?"active":"inactivo"))} · ${niceDate(r.created_at)}</div><div class="actions"><button class="secondary" onclick="openEditor('${key}','${r.id}')">Editar</button><button class="danger" onclick="removeRow('${key}','${r.id}')">Eliminar</button></div></article>`).join(""):`<div class="empty">Todavía no hay elementos aquí.</div>`;};
+ $("filter").oninput=draw;draw();
+}
+window.openEditor=(key,id=null)=>{
+ const c=configs[key],old=id?cache[key].find(x=>x.id===id):{};
+ $("modalTitle").textContent=(id?"Editar ":"Crear ")+c.title;
+ const form=$("editForm");form.innerHTML=c.fields.map(([name,label,type,required,opts])=>{
+  let val=old?.[name]??"";
+  if(name==="active"&&id)val=String(old.active);
+  const req=required?"required":"";
+  if(type==="textarea")return `<div class="field"><label>${label}</label><textarea name="${name}" ${req}>${esc(val)}</textarea></div>`;
+  if(type==="select")return `<div class="field"><label>${label}</label><select name="${name}" ${req}>${opts.map(o=>`<option value="${o}" ${String(val)===o?"selected":""}>${o}</option>`).join("")}</select></div>`;
+  return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(val)}" ${req} ${type==="number"?'step="1"':""}></div>`;
+ }).join("")+`<div class="actions"><button type="submit">Guardar</button><button type="button" class="secondary" onclick="closeModal()">Cancelar</button></div>`;
+ $("modal").classList.remove("hidden");
+ form.onsubmit=async e=>{e.preventDefault();const fd=new FormData(form),obj={};for(const [k,v] of fd.entries()){const f=c.fields.find(x=>x[0]===k);obj[k]=f?.[2]==="number"?(v===""?null:Number(v)):k==="active"?v==="true":v.trim();}
+ if(!id){if(key==="games"||key==="videos"||key==="news")obj.created_by=currentUser.id;if(key==="news")obj.author_id=currentUser.id;}
+ if(key==="news"&&obj.status==="published"&&!old?.published_at)obj.published_at=new Date().toISOString();
+ const result=id?await db.from(c.table).update(obj).eq("id",id):await db.from(c.table).insert(obj);
+ if(result.error){toast("Error: "+result.error.message);return;}closeModal();toast("Guardado correctamente.");loadTab(key);
+ };
+};
+window.closeModal=()=>$("modal").classList.add("hidden");
+window.removeRow=async(key,id)=>{if(!confirm("¿Seguro que quieres eliminar este elemento?"))return;const {error}=await db.from(configs[key].table).delete().eq("id",id);if(error){toast("Error: "+error.message);return;}toast("Elemento eliminado.");loadTab(key);};
+
+async function renderPosts(){
+ const [posts,comments]=await Promise.all([rows("posts"),rows("post_comments")]);
+ cache.posts=posts;cache.comments=comments;
+ $("content").innerHTML=`<div class="panel">${sectionHead("Moderación de publicaciones","Aprueba, oculta o elimina publicaciones y comentarios.")}<h3>Publicaciones</h3><div class="cards" id="postList"></div><hr style="border-color:var(--line);margin:22px 0"><h3>Comentarios</h3><div class="cards" id="commentList"></div></div>`;
+ $("postList").innerHTML=posts.length?posts.map(p=>`<article class="item"><div class="meta">${tag(p.status)} · ${niceDate(p.created_at)}</div><p>${esc(p.content)}</p><div class="meta">Autor: ${esc(p.author_id)}</div><div class="actions">${p.status!=="published"?`<button class="good" onclick="moderate('posts','${p.id}','published')">Aprobar</button>`:""}<button class="secondary" onclick="moderate('posts','${p.id}','hidden')">Ocultar</button><button class="danger" onclick="deleteModeration('posts','${p.id}')">Eliminar</button></div></article>`).join(""):`<div class="empty">No hay publicaciones.</div>`;
+ $("commentList").innerHTML=comments.length?comments.map(p=>`<article class="item"><div class="meta">${tag(p.status)} · ${niceDate(p.created_at)}</div><p>${esc(p.content)}</p><div class="meta">Autor: ${esc(p.author_id)}</div><div class="actions">${p.status!=="published"?`<button class="good" onclick="moderate('post_comments','${p.id}','published')">Aprobar</button>`:""}<button class="secondary" onclick="moderate('post_comments','${p.id}','hidden')">Ocultar</button><button class="danger" onclick="deleteModeration('post_comments','${p.id}')">Eliminar</button></div></article>`).join(""):`<div class="empty">No hay comentarios.</div>`;
+}
+window.moderate=async(table,id,status)=>{const {error}=await db.from(table).update({status}).eq("id",id);if(error){toast(error.message);return;}toast("Moderación guardada.");renderPosts();};
+window.deleteModeration=async(table,id)=>{if(!confirm("¿Eliminar definitivamente?"))return;const {error}=await db.from(table).delete().eq("id",id);if(error){toast(error.message);return;}renderPosts();};
+
+async function renderClaims(){
+ const data=await rows("reward_claims");cache.claims=data;
+ $("content").innerHTML=`<div class="panel">${sectionHead("Solicitudes de recompensas","Revisa y actualiza las solicitudes de los usuarios.")}<div class="cards">${data.length?data.map(r=>`<article class="item"><h3>Solicitud ${esc(r.id.slice(0,8))}</h3><p>Usuario: ${esc(r.user_id)}<br>Recompensa: ${esc(r.reward_id)}<br>Nota: ${esc(r.note||"—")}</p><div class="meta">${tag(r.status)} · ${niceDate(r.created_at)}</div><div class="actions"><select id="claim-${r.id}" style="background:#0e1325;color:white;padding:9px;border-radius:9px;border:1px solid var(--line)">${["requested","approved","rejected","fulfilled"].map(s=>`<option ${s===r.status?"selected":""}>${s}</option>`).join("")}</select><button onclick="saveClaim('${r.id}')">Guardar</button></div></article>`).join(""):`<div class="empty">No hay solicitudes todavía.</div>`}</div></div>`;
+}
+window.saveClaim=async id=>{const status=$("claim-"+id).value;const {error}=await db.from("reward_claims").update({status,updated_at:new Date().toISOString()}).eq("id",id);if(error){toast(error.message);return;}toast("Solicitud actualizada.");renderClaims();};
+
+async function renderUsers(){
+ const data=await rows("profiles","created_at",false);cache.users=data;
+ $("content").innerHTML=`<div class="panel">${sectionHead("Usuarios","Consulta los perfiles registrados. Los roles no se modifican desde esta pantalla.")}<div class="toolbar"><input id="userFilter" placeholder="Buscar usuario…"></div><div class="cards" id="userList"></div></div>`;
+ const draw=()=>{const term=$("userFilter").value.toLowerCase(),list=data.filter(u=>(u.username+" "+u.display_name+" "+u.country).toLowerCase().includes(term));$("userList").innerHTML=list.length?list.map(u=>`<article class="item"><h3>${esc(u.display_name||u.username)}</h3><p>@${esc(u.username)}<br>${esc(u.country)} · ${esc(u.timezone)}</p><div class="meta">${tag(u.role)} · ${niceDate(u.created_at)}</div><div class="small muted">${esc(u.id)}</div></article>`).join(""):`<div class="empty">No se encontraron usuarios.</div>`;};
+ $("userFilter").oninput=draw;draw();
+}
+async function renderPoints(){
+ const users=await rows("profiles","username",true);
+ $("content").innerHTML=`<div class="panel"><h2>⭐ Asignar puntos</h2><p class="muted">Registra puntos gratuitos para un usuario. Cada movimiento queda guardado en el historial.</p><form id="pointsForm"><div class="field"><label>Usuario</label><select name="user_id" required>${users.map(u=>`<option value="${u.id}">${esc(u.display_name||u.username)} (@${esc(u.username)})</option>`).join("")}</select></div><div class="field"><label>Cantidad de puntos (usa negativo para descontar)</label><input name="points" type="number" step="1" required min="-100000" max="100000"></div><div class="field"><label>Motivo</label><input name="reason" required maxlength="180" placeholder="Ej. Participación en evento"></div><button>Registrar movimiento</button></form></div>`;
+ $("pointsForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const obj={user_id:f.get("user_id"),points:Number(f.get("points")),reason:f.get("reason").trim(),created_by:currentUser.id};if(!obj.points){toast("Los puntos no pueden ser cero.");return;}const {error}=await db.from("points_transactions").insert(obj);if(error){toast(error.message);return;}toast("Puntos registrados.");e.target.reset();};
+}
+async function renderSettings(){
+ const {data,error}=await db.from("site_settings").select("*").order("key");if(error)throw error;
+ $("content").innerHTML=`<div class="panel">${sectionHead("Ajustes del sitio","Configuración general guardada en Supabase.")}<div class="cards">${data.map(s=>`<article class="item"><h3>${esc(s.key)}</h3><pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)">${esc(JSON.stringify(s.value,null,2))}</pre><button onclick="editSetting('${esc(s.key)}')">Editar JSON</button></article>`).join("")}</div><p class="muted small">Edita únicamente si conoces la estructura JSON del ajuste.</p></div>`;
+ window._settings=data;
+}
+window.editSetting=key=>{const item=window._settings.find(x=>x.key===key);$("modalTitle").textContent="Editar ajuste: "+key;$("editForm").innerHTML=`<div class="field"><label>Valor JSON</label><textarea name="value" style="min-height:220px;font-family:monospace">${esc(JSON.stringify(item.value,null,2))}</textarea></div><div class="actions"><button>Guardar JSON</button><button type="button" class="secondary" onclick="closeModal()">Cancelar</button></div>`;$("modal").classList.remove("hidden");$("editForm").onsubmit=async e=>{e.preventDefault();let value;try{value=JSON.parse(new FormData(e.target).get("value"));}catch(_){toast("El JSON no es válido.");return;}const {error}=await db.from("site_settings").update({value,updated_at:new Date().toISOString()}).eq("key",key);if(error){toast(error.message);return;}closeModal();toast("Ajuste actualizado.");renderSettings();};};
+
+window.loadTab=loadTab;
+checkAdmin();
+})();
+</script>
+</body>
+</html>
