@@ -1,0 +1,20 @@
+ISRRAJ.COM 2.0 — INSTALACIÓN
+
+1) Descomprime el ZIP.
+2) En GitHub abre personajeivo-blip/isrraj-com.
+3) Sustituye index.html por el nuevo index.html.
+4) Sube admin-v2.css y admin-v2.js a la raíz.
+5) En admin.html, antes de </head>, añade:
+<link rel="stylesheet" href="./admin-v2.css">
+6) En admin.html, antes de </body>, añade:
+<script src="./admin-v2.js"></script>
+7) Guarda y espera a que GitHub Pages termine el despliegue.
+8) Comprueba primero la página pública y después el panel.
+
+IMPORTANTE:
+- No reemplaces admin.html: así conservas el login y todas las funciones actuales.
+- El editor visual v1 guarda colores y texto en site_settings, clave v2_theme.
+- Lumo aparece como emoji provisional; falta crear la ilustración oficial.
+- El editor avanzado de archivos con copias, validación y restauración aún no está implementado.
+- Nunca compartas contraseñas, service_role ni claves privadas.
+- Si el editor muestra un error al guardar, envía una captura antes de hacer más cambios.
