@@ -1,11 +1,18 @@
-IS RRAJ.COM 2.0 — VISTA DE DISEÑO MEJORADA
+IS RRAJ.COM — COMPLEMENTO DE CARGA DE JUEGOS
 
-CONTENIDO
-- index-v2-preview.html: portada pública rediseñada y adaptable a móvil.
-- admin-v2-preview.html: panel visual con diez apartados y navegación funcional.
-- NOTAS-INTEGRACION.txt: alcance y advertencias.
+Contenido:
+- admin-games.js
 
-IMPORTANTE
-Esta entrega es una vista de diseño/prototipo. No está conectada a Supabase, no crea cuentas, no guarda publicaciones y no modifica GitHub Pages. Los botones que dependen del backend muestran avisos para evitar hacer creer que guardaron datos.
-No reemplaces index.html ni admin.html de producción con estos archivos.
-Abre primero index-v2-preview.html desde el administrador de archivos de Android.
+Para subirlo desde Android:
+1. Descarga este ZIP.
+2. Abre Archivos/Files y entra en Descargas.
+3. Extrae admin-games-paquete.zip.
+4. En GitHub, abre el repositorio personajeivo-blip/isrraj-com.
+5. Usa Add file > Upload files.
+6. Selecciona admin-games.js extraído y súbelo a la carpeta raíz (junto a admin.html).
+
+IMPORTANTE:
+Subir este archivo por sí solo NO activa todavía la función.
+Después habrá que añadir la etiqueta <script src="./admin-games.js"></script>
+en admin.html, en el lugar correcto, y probar el panel.
+No reemplaces admin.html todavía.
