@@ -1,0 +1,11 @@
+IS RRAJ.COM 2.0 — VISTA DE DISEÑO MEJORADA
+
+CONTENIDO
+- index-v2-preview.html: portada pública rediseñada y adaptable a móvil.
+- admin-v2-preview.html: panel visual con diez apartados y navegación funcional.
+- NOTAS-INTEGRACION.txt: alcance y advertencias.
+
+IMPORTANTE
+Esta entrega es una vista de diseño/prototipo. No está conectada a Supabase, no crea cuentas, no guarda publicaciones y no modifica GitHub Pages. Los botones que dependen del backend muestran avisos para evitar hacer creer que guardaron datos.
+No reemplaces index.html ni admin.html de producción con estos archivos.
+Abre primero index-v2-preview.html desde el administrador de archivos de Android.
