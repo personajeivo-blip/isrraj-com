@@ -1,9 +1,18 @@
-/* Isrraj 2.0 — capa visual; conserva la lógica y autenticación de admin.html */
-:root{--bg:#eaf0eb!important;--panel:#fffdf7!important;--panel2:#f4f1e8!important;--line:#dce5dc!important;--txt:#203b37!important;--muted:#687e76!important;--a:#367d70!important;--b:#e4b94f!important;--red:#c95e59!important;--yellow:#a87922!important}
-body{background:linear-gradient(145deg,#e4f0e9,#f7eedf 58%,#f6e3d9)!important;color:#203b37!important}.wrap{max-width:1380px!important}
-.brand{color:#203b37!important}.brand span{color:#367d70!important}.panel,.login,.modalbox{background:#fffdf7!important;border:1px solid #dce5dc!important;box-shadow:0 12px 34px #294b3d12!important;color:#203b37!important}
-.field label,.muted,.item p,.meta{color:#687e76!important}.field input,.field textarea,.field select,.toolbar input{background:#fff!important;color:#203b37!important;border-color:#dce5dc!important}
-button{background:#367d70!important;color:white!important;border-radius:12px!important}button.secondary,.nav button{background:#e4eee8!important;color:#315d53!important}.nav button.active{background:#367d70!important;color:white!important}
-button.danger{background:#c95e59!important}.stat{background:linear-gradient(135deg,#e1f0e8,#fff8e9)!important;border-color:#dce5dc!important;color:#203b37!important}
-.item{background:#fffaf1!important;border-color:#e8dfd0!important;color:#203b37!important}.tag{background:#e6eee8!important;color:#315d53!important}.tag.published,.tag.active{background:#c8e8dc!important;color:#23594e!important}
-.empty{border-color:#d8dfd6!important;color:#687e76!important}.toast{background:#315d53!important;color:white!important;border-color:#315d53!important}
+/* Capa visual Isrraj 2.0 para el panel existente. No cambia la lógica ni el inicio de sesión. */
+:root{--bg:#090b18!important;--panel:#11152a!important;--panel2:#171d36!important;--line:#29304e!important;--txt:#f4f6ff!important;--muted:#9da6c5!important;--a:#57e2d2!important;--b:#a58bff!important;--red:#ff8298!important;--yellow:#f5c96b!important}
+body{background:radial-gradient(ellipse at 15% -10%,#24204d 0,transparent 38%),radial-gradient(ellipse at 100% 15%,#103c45 0,transparent 28%),var(--bg)!important;color:var(--txt)!important}
+.wrap{max-width:1380px!important}.brand,.sectionhead h2,.item h3,.modalbox h2{color:var(--txt)!important}
+.panel,.login,.modalbox{background:linear-gradient(145deg,#171d36,#101426)!important;border:1px solid var(--line)!important;box-shadow:0 15px 45px #0004!important;color:var(--txt)!important}
+.field label,.muted,.item p,.meta,.footer{color:var(--muted)!important}
+.field input,.field textarea,.field select,.toolbar input{background:#0c1122!important;color:var(--txt)!important;border-color:var(--line)!important}
+button{background:var(--a)!important;color:#071719!important;border-radius:11px!important}
+button.secondary,.nav button{background:#ffffff0b!important;color:var(--txt)!important;border:1px solid var(--line)!important}
+.nav button.active{background:var(--a)!important;color:#071719!important}
+button.danger{background:#8f344b!important;color:#fff!important}button.good{background:#147f73!important;color:#fff!important}
+.stat{background:linear-gradient(145deg,#171d36,#101426)!important;border-color:var(--line)!important;color:var(--txt)!important}
+.item{background:#0e1325!important;border-color:var(--line)!important;color:var(--txt)!important}
+.tag{background:#252d4b!important;color:#dce5ff!important}.tag.published,.tag.active{background:#124b49!important;color:#83f0dd!important}.tag.pending{background:#59451e!important;color:#ffdc8a!important}.tag.hidden,.tag.archived{background:#542b3a!important;color:#ff9aaf!important}
+.empty{border-color:var(--line)!important;color:var(--muted)!important;background:#ffffff04!important}
+.toast{background:#dffff8!important;color:#071719!important;border-color:var(--a)!important}
+.modal{background:#03050bdc!important}.modalbox{max-height:90vh;overflow:auto}
+@media(max-width:720px){.wrap{padding:12px!important}.panel{padding:14px!important}.stats{grid-template-columns:repeat(2,1fr)!important}.cards{grid-template-columns:1fr!important}.sectionhead{align-items:flex-start!important;flex-direction:column!important}}

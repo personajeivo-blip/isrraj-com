@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b18">
+<meta name="description" content="Isrraj.com: juegos, noticias, videos y comunidad.">
+<title>Isrraj.com — Tu comunidad, tus ideas</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#090b18;--panel:#11152a;--panel2:#171d36;--line:#29304e;--ink:#f4f6ff;--muted:#9da6c5;--cyan:#57e2d2;--violet:#a58bff;--pink:#ff75b8;--gold:#f5c96b;--r:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#24204d 0,transparent 38%),radial-gradient(ellipse at 100% 15%,#103c45 0,transparent 28%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:auto;padding:0 22px}.top{position:sticky;top:0;z-index:5;background:#090b18eF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}.nav{height:70px;display:flex;align-items:center;gap:20px}.brand{font-size:20px;font-weight:900;letter-spacing:-.5px}.brand span{color:var(--cyan)}.links{display:flex;gap:19px;margin-left:auto;color:var(--muted);font-size:13px}.links a:hover{color:var(--cyan)}.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:11px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);font-weight:750;font-size:13px}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#071719}.hero{padding:76px 0 55px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--cyan);font-weight:850}.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-2.7px;margin:15px 0}.hero h1 span{background:linear-gradient(100deg,var(--cyan),var(--violet),var(--pink));background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;max-width:560px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.art{min-height:300px;display:grid;place-items:center;position:relative}.orbit{width:min(100%,330px);aspect-ratio:1;border:1px solid #7d8bb544;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 70px #57e2d20b,inset 0 0 70px #a58bff10}.core{width:150px;height:150px;border-radius:38px;transform:rotate(-8deg);background:linear-gradient(145deg,#28345b,#141b35);border:1px solid #8494d055;display:grid;place-items:center;box-shadow:0 25px 90px #0009}.core b{font-size:58px;background:linear-gradient(130deg,var(--cyan),var(--violet));background-clip:text;color:transparent;transform:rotate(8deg)}.float{position:absolute;background:#141a31;border:1px solid #ffffff20;border-radius:13px;padding:10px 13px;font-size:12px;box-shadow:0 15px 40px #0006}.float strong{display:block;font-size:13px}.f1{top:30px;right:0}.f2{bottom:30px;left:0}.notice{border:1px solid var(--line);border-radius:12px;padding:12px 15px;color:var(--muted);font-size:12px;background:#ffffff05;margin-bottom:12px}
+section{padding:42px 0}.head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.kicker{color:var(--cyan);font-size:10px;letter-spacing:1.8px;text-transform:uppercase;font-weight:850}.head h2{font-size:27px;letter-spacing:-.8px;margin:4px 0}.head p{margin:0;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile{overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(145deg,#171d36,#101426);min-width:0}.cover{height:145px;background:linear-gradient(135deg,#1e5360,#29234f);overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}.tile-body{padding:16px}.tile h3{margin:0 0 7px;font-size:16px}.tile p{margin:0;color:var(--muted);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.meta{color:#7f89a9;font-size:11px;margin-top:11px}.tile-link{display:inline-block;margin-top:13px;color:var(--cyan);font-size:12px;font-weight:800}.empty{grid-column:1/-1;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.feature{padding:22px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(145deg,#171d36,#101426)}.feature h3{margin:0 0 7px}.feature p{color:var(--muted);font-size:13px;margin:0}.video-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.video-row:last-child{border:0}.thumb{width:96px;height:65px;flex:none;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#28365b,#572e5b)}.thumb img{width:100%;height:100%;object-fit:cover}.video-row strong{font-size:13px;display:block}.video-row small{color:var(--muted)}footer{border-top:1px solid var(--line);padding:27px 0;color:var(--muted);font-size:12px;margin-top:25px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:800px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.art{min-height:240px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.wrap{padding:0 14px}.nav{height:62px}.hero{padding:38px 0 25px}.hero h1{font-size:42px}.hero p{font-size:15px}.art{min-height:205px}.core{width:120px;height:120px}.core b{font-size:48px}.grid,.split{grid-template-columns:1fr}.head h2{font-size:23px}.cover{height:175px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap nav"><a class="brand" href="#">IS RRAJ<span>.COM</span></a><nav class="links"><a href="#noticias">Noticias</a><a href="#juegos">Juegos</a><a href="#comunidad">Comunidad</a><a href="#videos">Videos</a><a href="#recompensas">Recompensas</a></nav><a class="btn" href="./admin.html">Administración</a></div></div>
+<main class="wrap">
+<section class="hero">
+<div><div class="eyebrow">Un espacio para explorar y crear</div><h1 id="heroTitle">Tu mundo.<br><span>Tu comunidad.</span></h1><p id="heroSubtitle">Descubre juegos, novedades, videos y publicaciones de la comunidad Isrraj.com.</p><div class="hero-actions"><a class="btn primary" href="#juegos">Explorar ahora</a><a class="btn" href="#comunidad">Ver comunidad</a></div></div>
+<div class="art"><div class="orbit"><div class="core"><b>IS</b></div></div><div class="float f1"><strong>Ideas nuevas</strong>Un lugar para compartir</div><div class="float f2"><strong>Isrraj.com</strong>Crece con la comunidad</div></div>
+</section>
+<div id="connection" class="notice">Conectando con el contenido de Isrraj.com…</div>
+<section id="noticias"><div class="head"><div><div class="kicker">Mantente al día</div><h2>Noticias y novedades</h2><p>Lo más reciente publicado desde administración.</p></div></div><div id="news" class="grid"><div class="empty">Cargando noticias…</div></div></section>
+<section id="juegos"><div class="head"><div><div class="kicker">Explora y juega</div><h2>Zona de juegos</h2><p>Actividades disponibles para la comunidad.</p></div></div><div id="games" class="grid"><div class="empty">Cargando juegos…</div></div></section>
+<section id="comunidad"><div class="head"><div><div class="kicker">Hecho entre todos</div><h2>Comunidad</h2><p>Publicaciones que ya fueron aprobadas.</p></div></div><div id="posts" class="grid"><div class="empty">Cargando publicaciones…</div></div></section>
+<section id="videos"><div class="head"><div><div class="kicker">Mira y descubre</div><h2>Videos recientes</h2><p>Contenido audiovisual publicado.</p></div></div><div id="videosList" class="split"><div class="empty">Cargando videos…</div></div></section>
+<section id="recompensas"><div class="head"><div><div class="kicker">Reconocimiento</div><h2>Recompensas</h2><p>Premios disponibles para los miembros.</p></div></div><div id="rewards" class="grid"><div class="empty">Cargando recompensas…</div></div></section>
+</main>
+<footer><div class="wrap foot"><span>Isrraj.com · Tu comunidad, tus ideas.</span><span>Contenido público sujeto a las normas de la comunidad.</span></div></footer>
+<script>
+(()=> {
+const SUPABASE_URL="https://iakssukbzelvaidoplyd.supabase.co";
+const SUPABASE_KEY="sb_publishable_55jp8NepnFmyF4hOPI3dRQ_Ihgad2M7";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=v=>{try{const u=new URL(v,location.href);return ["http:","https:"].includes(u.protocol)?u.href:""}catch(_){return ""}};
+function empty(id,msg){$(id).innerHTML='<div class="empty">'+esc(msg)+'</div>'}
+function tile(item,image,desc,link,label,meta=""){
+ const img=safeUrl(image),href=safeUrl(link);
+ return `<article class="tile">${img?`<div class="cover"><img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`:""}<div class="tile-body"><h3>${esc(item.title||"Sin título")}</h3><p>${esc(desc||"")}</p>${meta?`<div class="meta">${esc(meta)}</div>`:""}${href?`<a class="tile-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label||"Abrir")} ↗</a>`:""}</div></article>`;
+}
+async function loadSection(id,query,render,emptyText){
+ try{const {data,error}=await query;if(error)throw error;$(id).innerHTML=data?.length?data.map(render).join(""):`<div class="empty">${esc(emptyText)}</div>`}
+ catch(e){empty(id,"No se pudo cargar esta sección. "+(e.message||""))}
+}
+async function start(){
+ const tasks=[
+ loadSection("news",db.from("news_articles").select("id,title,summary,body,cover_url,created_at").eq("status","published").order("created_at",{ascending:false}).limit(6),x=>tile(x,x.cover_url,x.summary||x.body,"","",new Date(x.created_at).toLocaleDateString("es")),"Todavía no hay noticias publicadas."),
+ loadSection("games",db.from("games").select("id,title,description,category,cover_url,game_url").eq("status","published").order("created_at",{ascending:false}).limit(9),x=>tile(x,x.cover_url,x.description||x.category,x.game_url,"Jugar ahora"),"Pronto habrá juegos disponibles."),
+ loadSection("posts",db.from("posts").select("id,content,created_at").eq("status","published").order("created_at",{ascending:false}).limit(6),x=>tile({title:"Publicación de la comunidad"},null,x.content,"","",new Date(x.created_at).toLocaleDateString("es")),"Aún no hay publicaciones aprobadas."),
+ loadSection("rewards",db.from("rewards").select("id,title,description,image_url,points_cost").eq("active",true).order("created_at",{ascending:false}).limit(6),x=>tile(x,x.image_url,(x.description||"")+"\n⭐ "+Number(x.points_cost||0)+" puntos","",""),"Todavía no hay recompensas activas."),
+ loadSection("videosList",db.from("videos").select("id,title,description,video_url,thumbnail_url").eq("status","published").order("created_at",{ascending:false}).limit(6),x=>`<article class="feature"><div class="video-row"><div class="thumb">${safeUrl(x.thumbnail_url)?`<img src="${esc(safeUrl(x.thumbnail_url))}" alt="">`:""}</div><div><strong>${esc(x.title)}</strong><small>${esc(x.description||"Video de Isrraj.com")}</small><br><a class="tile-link" href="${esc(safeUrl(x.video_url))}" target="_blank" rel="noopener noreferrer">Ver video ↗</a></div></div></article>`,"Todavía no hay videos publicados.")
+ ];
+ const results=await Promise.allSettled(tasks);
+ try{
+  const {data,error}=await db.from("site_settings").select("value").eq("key","v2_theme").maybeSingle();
+  if(!error&&data?.value){const t=data.value,root=document.documentElement;const valid=/^#[0-9a-fA-F]{6}$/;if(valid.test(t.cyan||""))root.style.setProperty("--cyan",t.cyan);if(valid.test(t.violet||""))root.style.setProperty("--violet",t.violet);if(valid.test(t.pink||""))root.style.setProperty("--pink",t.pink);if(t.title)$("heroTitle").textContent=t.title;if(t.subtitle)$("heroSubtitle").textContent=t.subtitle;}
+ }catch(_){}
+ const failed=results.some(x=>x.status==="rejected");
+ $("connection").textContent=failed?"Isrraj.com está en línea, pero alguna sección no pudo cargar.":"Conectado: el contenido publicado desde el panel aparece aquí.";
+}
+start();
+})();
+</script>
+</body></html>
