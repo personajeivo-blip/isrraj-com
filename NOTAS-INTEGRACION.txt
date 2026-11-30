@@ -1,0 +1,28 @@
+NOTAS DE INTEGRACIÓN — IS RRAJ.COM 2.0
+
+LISTO EN ESTA ENTREGA
+- Nueva dirección visual: tema oscuro, acentos turquesa/violeta, tipografía y jerarquía propias.
+- Portada responsive con navegación y secciones: explorar, noticias, funciones, juegos, comunidad, ranking, recompensas y videos.
+- Ventanas de demostración para acceso, ideas, términos, privacidad y normas.
+- Panel con los diez módulos: Resumen, Juegos, Publicaciones, Videos, Noticias, Recompensas, Solicitudes, Usuarios, Puntos y Ajustes.
+- Navegación del panel funcional en móvil y escritorio.
+- Editor visual de muestra para colores y textos, sin guardar cambios reales.
+
+NO CONECTADO TODAVÍA
+- Autenticación y permisos de administración.
+- Lectura/escritura de tablas Supabase.
+- Subida real de fotos y videos a Storage.
+- Perfiles, seguidores, publicaciones, comentarios y notificaciones persistentes.
+- Juegos, resultados, puntos, ranking y recompensas reales.
+- Métricas de visitas y usuarios activos.
+- Editor seguro de archivos con vista previa, validación, historial y restauración.
+- Consentimiento legal/cookies y documentos definitivos.
+
+REGLAS PARA LA SIGUIENTE FASE
+1. Mantener intactos index.html y admin.html actuales hasta contar con copia de seguridad.
+2. Reutilizar la autenticación y tablas existentes; no recrear ni borrar datos.
+3. Revisar políticas RLS y privilegios antes de habilitar escrituras públicas.
+4. Crear y probar Storage con límites de tamaño/tipo, rutas por usuario y políticas RLS.
+5. Conectar un módulo cada vez y probar desde Android antes de publicar.
+6. No poner claves secretas ni service_role en el navegador.
+7. Mantener el plan gratuito y comprobar cuotas antes de activar cargas de video.
