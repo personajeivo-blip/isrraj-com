@@ -240,3 +240,6 @@
 
   install();
 })();
+.upload(objectPath, new Blob([item.blob], {
+  type: mimeType(item.path)
+}), {
